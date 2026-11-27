@@ -6,15 +6,51 @@ import Footer from '../components/Footer.astro';
 import Analytics from '@vercel/analytics/astro';
 import { site } from '../site';
 import ogSource from '../assets/shots/home-dark.webp';
+import appIcon from '../assets/app-icon.png';
 
 interface Props {
   title?: string;
   description?: string;
+  /** For the 404 page: keeps it out of search results and points relative links at the homepage. */
+  notFound?: boolean;
 }
-const { title = `${site.name}: your movies, beautifully organized`, description = site.description } = Astro.props;
+const { title = `${site.name}: your movies, beautifully organized`, description = site.description, notFound = false } = Astro.props;
 const og = await getImage({ src: ogSource, width: 1200, height: 750, format: 'jpeg', quality: 82 });
+const icon = await getImage({ src: appIcon, width: 512, height: 512, format: 'png' });
+const home = new URL('/', site.url).toString();
 const canonical = new URL(Astro.url.pathname, site.url).toString();
 const ogUrl = new URL(og.src, site.url).toString();
+const ogAlt = 'Movie Monkey’s home screen: a featured movie with its backdrop and title logo, above a row of recently added shows';
+
+// WebSite tells Google the site's name for search results; SoftwareApplication describes the app.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${home}#website`,
+      url: home,
+      name: site.name,
+      alternateName: ['MovieMonkey'],
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${home}#app`,
+      name: site.name,
+      description: site.description,
+      url: home,
+      image: new URL(icon.src, site.url).toString(),
+      screenshot: ogUrl,
+      operatingSystem: 'macOS 13 or later',
+      applicationCategory: 'MultimediaApplication',
+      isAccessibleForFree: true,
+      ...(site.downloadUrl && { downloadUrl: site.downloadUrl, softwareVersion: site.softwareVersion }),
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      author: { '@type': 'Person', name: site.author.name, url: site.author.url },
+      sameAs: [site.github],
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -24,7 +60,17 @@ const ogUrl = new URL(og.src, site.url).toString();
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {
+      notFound ? (
+        <>
+          <meta name="robots" content="noindex" />
+          {/* The 404 page is served at whatever path was requested, so this makes the nav's "#features"-style links go to the homepage. */}
+          <base href="/" />
+        </>
+      ) : (
+        <link rel="canonical" href={canonical} />
+      )
+    }
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -35,24 +81,15 @@ const ogUrl = new URL(og.src, site.url).toString();
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!notFound && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={ogUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="750" />
+    <meta property="og:image:alt" content={ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@shrihari" />
 
-    <script type="application/ld+json" set:html={JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'SoftwareApplication',
-      name: site.name,
-      operatingSystem: 'macOS 13 or later',
-      ...(site.downloadUrl && { downloadUrl: site.downloadUrl, softwareVersion: site.softwareVersion }),
-      applicationCategory: 'MultimediaApplication',
-      description,
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      url: site.url,
-    })} />
+    {!notFound && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <Analytics />
   </head>
   <body class="min-h-dvh bg-bg text-ink antialiased">

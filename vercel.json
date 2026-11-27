@@ -1,6 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "redirects": [{ "source": "/download.html", "destination": "/#get", "permanent": true }],
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/download.html", "destination": "/#get", "permanent": true },
+    { "source": "/download", "destination": "/#get", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/_astro/(.*)",
