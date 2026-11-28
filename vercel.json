@@ -4,7 +4,7 @@
   "trailingSlash": true,
   "redirects": [
     { "source": "/download.html", "destination": "/#get", "permanent": true },
-    { "source": "/download", "destination": "/#get", "permanent": true }
+    { "source": "/download/", "destination": "/#get", "permanent": true }
   ],
   "headers": [
     {
