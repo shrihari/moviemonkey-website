@@ -20,6 +20,8 @@ When a release includes **Watch on TV**, set `watchOnTvReleased` in `src/site.ts
 - **Domain:** `getmoviemonkey.com`, with `www` redirecting to it. DNS is at Namecheap: two `A` records for `@` and a `CNAME` for `www` point at Vercel. The Google mail records there are separate and unrelated to the site.
 - **Analytics:** Vercel Web Analytics (cookie-free) through `@vercel/analytics` in `src/layouts/Base.astro`. Visits show up in the Vercel dashboard under **Analytics**.
 - **Old site:** the original GitHub Pages site is kept on the `v1-legacy` branch. GitHub Pages is turned off.
+- **Search Console:** a Domain property, `sc-domain:getmoviemonkey.com`, verified with a `google-site-verification` TXT record at Namecheap. The sitemap index (`/sitemap-index.xml`) is submitted there.
+- **URLs:** pages end with a slash (`/privacy/`), matching their canonical tags and the sitemap. Vercel redirects `/privacy` and `/privacy/index.html` there, so link to the slashed form. The `/tv/` demo is sent with `X-Robots-Tag: noindex` so it doesn't show up in search as a second "Movie Monkey" page.
 
 ## Screenshots
 
