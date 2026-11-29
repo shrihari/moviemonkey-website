@@ -12,8 +12,8 @@ export const site = {
    * `null` switches the buttons back to "Coming soon".
    */
   downloadUrl: 'https://github.com/shrihari/moviemonkey/releases/latest/download/Movie-Monkey.dmg' as string | null,
-  version: '2.0 alpha 2',
-  softwareVersion: '2.0.0-alpha.2',
+  version: '2.0 alpha 3',
+  softwareVersion: '2.0.0-alpha.3',
   requirements: 'macOS 13 or later · Apple Silicon and Intel',
   /**
    * Watch on TV is built but not in a release yet. Set to true once a release
