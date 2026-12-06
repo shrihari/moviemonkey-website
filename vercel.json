@@ -4,7 +4,14 @@
   "trailingSlash": true,
   "redirects": [
     { "source": "/download.html", "destination": "/#get", "permanent": true },
-    { "source": "/download/", "destination": "/#get", "permanent": true }
+    { "source": "/download/", "destination": "/#get", "permanent": true },
+    { "source": "/index.php", "destination": "/", "permanent": true },
+    { "source": "/about.php", "destination": "/", "permanent": true },
+    { "source": "/features.php", "destination": "/", "permanent": true },
+    { "source": "/screenshots.php", "destination": "/", "permanent": true },
+    { "source": "/contact.php", "destination": "/", "permanent": true },
+    { "source": "/download.php", "destination": "/#get", "permanent": true },
+    { "source": "/sdf35_6t3/:file*", "destination": "/#get", "permanent": true }
   ],
   "headers": [
     {
